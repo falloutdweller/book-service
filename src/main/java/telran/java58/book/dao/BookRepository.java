@@ -11,5 +11,5 @@ public interface BookRepository extends JpaRepository<Book, String>{
 
     Stream<Book> findBookByAuthorsAuthorName(String authorName);
 
-    void removeAuthorByAuthorsAuthorName(String authorName);
+//    void removeAuthorByAuthorsAuthorName(String authorName);
 }

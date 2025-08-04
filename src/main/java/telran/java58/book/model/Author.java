@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDate;
+import java.util.Set;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -18,7 +19,7 @@ public class Author {
     private String authorName;
     @Column(name = "birth_date")
     private LocalDate birthDate;
-//    @ManyToMany(mappedBy = "authors", cascade = CascadeType.REMOVE)
-//    private Set<Book> books;
+    @ManyToMany(mappedBy = "authors", cascade = CascadeType.REMOVE)
+    private Set<Book> books;
 
 }

@@ -1,6 +1,7 @@
 package telran.java58.book.service;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,6 +20,7 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class BookServiceImpl implements bookService {
@@ -37,7 +39,7 @@ public class BookServiceImpl implements bookService {
                 .orElseGet(() -> publisherRepository.save(new Publisher(bookDto.getPublisher())));
         Set<Author> authors = bookDto.getAuthors().stream()
                 .map(a -> authorRepository.findById(a.getAuthorName())
-                        .orElseGet(() -> authorRepository.save(new Author(a.getAuthorName(), a.getBirthDate()))))
+                        .orElseGet(() -> authorRepository.save(new Author(a.getAuthorName(), a.getBirthDate(), null))))
                 .collect(Collectors.toSet());
         Book book = new Book(bookDto.getIsbn(), bookDto.getTitle(), authors, publisher);
         bookRepository.save(book);
@@ -105,10 +107,9 @@ public class BookServiceImpl implements bookService {
     @Transactional
     public AuthorDto removeAuthor(String authorName) {
         Author author = authorRepository.findById(authorName).orElseThrow(NotFoundException::new);
-//        author.getBooks().forEach(book -> book.getAuthors().remove(author));
-//        author.getBooks().clear();
+        author.getBooks().forEach(book -> book.getAuthors().remove(author));
+        author.getBooks().clear();
         authorRepository.deleteById(authorName);
-        bookRepository.removeAuthorByAuthorsAuthorName(authorName); //TODO CHECK HOW NOT TO DELETE THE ENTIRE BOOK
         return modelMapper.map(author, AuthorDto.class);
     }
 }
