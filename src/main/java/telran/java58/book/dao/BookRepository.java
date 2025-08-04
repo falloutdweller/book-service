@@ -7,9 +7,9 @@ import java.util.stream.Stream;
 
 public interface BookRepository extends JpaRepository<Book, String>{
 
-    Stream<Book> findBookByPublisherPublisherName(String publisher);
+//    Stream<Book> findBookByPublisherPublisherName(String publisher);
 
-    Stream<Book> findBookByAuthorsAuthorName(String authorName);
+//    Stream<Book> findBooksByAuthorsAuthorName(String authorName);
 
 //    void removeAuthorByAuthorsAuthorName(String authorName);
 }
