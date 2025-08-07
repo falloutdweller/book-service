@@ -1,0 +1,20 @@
+databaseChangeLog:
+  - changeSet:
+      id: 01-foreign-key-remove
+      author: simon
+      changes:
+        - dropForeignKeyConstraint:
+            baseTableName: books_authors
+            constraintName: fk_books_authors_authors
+  - changeSet:
+      id: 02-add-foreign-key-constraint
+      author: simon
+      changes:
+        - addForeignKeyConstraint:
+            baseTableName: books_authors
+            baseColumnNames: author_name
+            constraintName: fk_books_authors_authors
+            referencedTableName: authors
+            referencedColumnNames: author_name
+            onDelete: CASCADE
+            onUpdate: CASCADE
