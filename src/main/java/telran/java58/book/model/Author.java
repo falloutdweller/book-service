@@ -3,23 +3,23 @@ package telran.java58.book.model;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.time.LocalDate;
 import java.util.Set;
 
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
 @Setter
-@EqualsAndHashCode(of = "authorName")
+@EqualsAndHashCode(of = "fullName")
 @Entity
-@Table(name = "authors")
+@Builder
 public class Author {
     @Id
-    @Column(name = "author_name")
-    private String authorName;
-    @Column(name = "birth_date")
-    private LocalDate birthDate;
-    @ManyToMany(mappedBy = "authors", cascade = CascadeType.REMOVE)
+    private String fullName;
+    @Singular
+    @ManyToMany(mappedBy = "authors")
     private Set<Book> books;
 
+    public Author(String fullName) {
+        this.fullName = fullName;
+    }
 }
